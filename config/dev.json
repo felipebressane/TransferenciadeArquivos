@@ -1,0 +1,50 @@
+{
+  "_comment": "Configuração de desenvolvimento local (Docker Compose + MinIO)",
+  "environment": "DEV",
+
+  "s3": {
+    "bucket_name": "ookla-data",
+    "region": "us-east-1",
+    "raw_prefix": "raw",
+    "processed_prefix": "processed",
+    "access_key": "minioadmin",
+    "secret_key": "minioadmin",
+    "endpoint_url": "http://localhost:9000"
+  },
+
+  "hive": {
+    "thrift_uri": "thrift://localhost:9083",
+    "database": "ookla",
+    "warehouse_dir": "s3a://ookla-data/warehouse",
+    "connection_timeout_ms": 10000,
+    "socket_timeout_ms": 60000
+  },
+
+  "spark": {
+    "app_name": "OoklaPipeline-DEV",
+    "master": "local[*]",
+    "executor_memory": "1g",
+    "executor_cores": 1,
+    "num_executors": 2,
+    "driver_memory": "1g",
+    "shuffle_partitions": 10,
+    "dynamic_allocation": false
+  },
+
+  "ingestion": {
+    "datasets": [
+    ],
+    "partition_columns": ["ano", "mes"],
+    "default_ingestion_mode": "DATE_BASED",
+    "batch_size": 100,
+    "max_retries": 3,
+    "retry_delay_seconds": 30
+  },
+
+  "purge": {
+    "retention_months": 24,
+    "purge_schedule_cron": "0 2 1 * *",
+    "dry_run_by_default": true,
+    "notify_on_purge": false
+  }
+}
