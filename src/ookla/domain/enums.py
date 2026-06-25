@@ -12,16 +12,21 @@ class Environment(str, Enum):
 
 
 class IngestionMode(str, Enum):
-    FULL = "FULL"
+    # Regime 1 — Incremental Diária: acrescenta novos registros por partição year/month
     INCREMENTAL = "INCREMENTAL"
+    # Regime 2 — Substituição Completa Mensal: delete-prévio da partição + re-escrita (Android/iOS)
+    FULL_REPLACE = "FULL_REPLACE"
+    # Regime 3 — Acumulação Mensal: append com campo ingestion_date (Buildings/SiteFinder)
+    ACCUMULATION = "ACCUMULATION"
+    # Mantido para compatibilidade — equivale a INCREMENTAL com filtro por data de referência
     DATE_BASED = "DATE_BASED"
 
 
 class PartitionStrategy(str, Enum):
-    YEAR_MONTH = "YEAR_MONTH"
-    YEAR = "YEAR"
-    DATE = "DATE"
-    NONE = "NONE"
+    YEAR_MONTH = "YEAR_MONTH"   # PARTITIONED BY (year INT, month INT) — padrão obrigatório
+    YEAR = "YEAR"               # PARTITIONED BY (year INT)
+    DATE = "DATE"               # PARTITIONED BY (date DATE)
+    NONE = "NONE"               # sem particionamento
 
 
 class StorageFormat(str, Enum):

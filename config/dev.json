@@ -28,17 +28,23 @@
     "num_executors": 2,
     "driver_memory": "1g",
     "shuffle_partitions": 10,
-    "dynamic_allocation": false
+    "dynamic_allocation": false,
+    "memory_overhead": "512m",
+    "k8s_image": "",
+    "k8s_namespace": "",
+    "k8s_service_account": "",
+    "k8s_pod_template": ""
   },
 
   "ingestion": {
-    "datasets": [
-    ],
-    "partition_columns": ["ano", "mes"],
+    "datasets": [],
+    "partition_columns": ["year", "month"],
     "default_ingestion_mode": "DATE_BASED",
     "batch_size": 100,
     "max_retries": 3,
-    "retry_delay_seconds": 30
+    "retry_delay_seconds": 30,
+    "max_file_size_mb": 128,
+    "min_file_size_mb": 32
   },
 
   "purge": {
